@@ -1,0 +1,8 @@
+{
+  "name": "Remix AdaptivePedagogy — Վեբ Դիզայնի Ադապտիվ Հարթակ",
+  "description": "Ինտերակտիվ վեբ դիզայնի ուսուցման և թեստավորման հարթակ՝ AI-ի վրա հիմնված Explainable Adaptive UI/UX բրաուզերային պլագինի (AdaptivePedagogy Extension) գիտաժողովային ցուցադրման համար։",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

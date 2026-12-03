@@ -1,0 +1,283 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.ap-mode-calm-dark, .ap-mode-calm-dark *, .ap-theme-midnight, .ap-theme-midnight *));
+
+:root {
+  --font-display: 'Outfit', 'Noto Sans Armenian', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans Armenian', sans-serif;
+  --font-serif-hy: 'Noto Serif Armenian', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* AdaptivePedagogy Universal CSS Custom Properties (Default: Editorial Light) */
+  --ap-font-scale: 1;
+  --ap-line-height: 1.55;
+  --ap-max-width: 1240px;
+  --ap-bg-canvas: #f8fafc;
+  --ap-bg-surface: #ffffff;
+  --ap-bg-muted: #f1f5f9;
+  --ap-border: #e2e8f0;
+  --ap-text-primary: #0f172a;
+  --ap-text-secondary: #475569;
+  --ap-accent: #0284c7;
+  --ap-accent-hover: #0369a1;
+  --ap-accent-soft: #e0f2fe;
+}
+
+/* Visual Theme 2: Warm Paper (Հակաշողացող թղթե) */
+html.ap-theme-warm-paper {
+  --ap-bg-canvas: #f4f1ea;
+  --ap-bg-surface: #faf8f4;
+  --ap-bg-muted: #ebe6dc;
+  --ap-border: #ddd6c7;
+  --ap-text-primary: #1c1917;
+  --ap-text-secondary: #44403c;
+  --ap-accent: #0369a1;
+  --ap-accent-hover: #075985;
+  --ap-accent-soft: #e6eff4;
+}
+
+/* Visual Theme 3: Midnight Design Studio (Գիշերային ստուդիա) */
+html.ap-theme-midnight {
+  --ap-bg-canvas: #12141a;
+  --ap-bg-surface: #1b1e27;
+  --ap-bg-muted: #242834;
+  --ap-border: #33394a;
+  --ap-text-primary: #f1f5f9;
+  --ap-text-secondary: #cbd5e1;
+  --ap-accent: #38bdf8;
+  --ap-accent-hover: #7dd3fc;
+  --ap-accent-soft: #172a3a;
+}
+
+/* Visual Theme 4: Bauhaus Architectural Gallery (Բաուհաուս) */
+html.ap-theme-bauhaus {
+  --ap-bg-canvas: #f4f2ed;
+  --ap-bg-surface: #ffffff;
+  --ap-bg-muted: #e7e5df;
+  --ap-border: #d4d1c9;
+  --ap-text-primary: #141413;
+  --ap-text-secondary: #403f3c;
+  --ap-accent: #c2410c;
+  --ap-accent-hover: #9a3412;
+  --ap-accent-soft: #ffedd5;
+}
+
+/* Low-Energy / Quick Read Warm Anti-Glare Mode (#F4F1EA from Matrix 3.2) */
+html.ap-mode-calm {
+  --ap-bg-canvas: #f4f1ea;
+  --ap-bg-surface: #faf8f4;
+  --ap-bg-muted: #ebe6dc;
+  --ap-border: #ddd6c7;
+  --ap-text-primary: #1c1917;
+  --ap-text-secondary: #44403c;
+  --ap-accent: #0369a1;
+  --ap-accent-hover: #075985;
+  --ap-accent-soft: #e6eff4;
+}
+
+/* Low-Energy Soft Dark Mode Option (WCAG AA >= 4.5:1) */
+html.ap-mode-calm-dark {
+  --ap-bg-canvas: #18181b;
+  --ap-bg-surface: #222226;
+  --ap-bg-muted: #2c2c31;
+  --ap-border: #3f3f46;
+  --ap-text-primary: #f4f4f5;
+  --ap-text-secondary: #d4d4d8;
+  --ap-accent: #38bdf8;
+  --ap-accent-hover: #7dd3fc;
+  --ap-accent-soft: #1e3a4c;
+}
+
+/* High-Energy / Deep Study High Contrast (+5% Contrast) */
+html.ap-mode-high-contrast {
+  --ap-bg-canvas: #f1f5f9;
+  --ap-bg-surface: #ffffff;
+  --ap-bg-muted: #e2e8f0;
+  --ap-border: #94a3b8;
+  --ap-text-primary: #020617;
+  --ap-text-secondary: #1e293b;
+  --ap-accent: #0369a1;
+  --ap-accent-hover: #0c4a6e;
+  --ap-accent-soft: #bae6fd;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--ap-bg-canvas);
+  color: var(--ap-text-primary);
+  margin: 0;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Semantic DOM Injector rules applied strictly inside #ap-host-root */
+#ap-host-root .ap-reading-container {
+  max-width: var(--ap-max-width);
+  margin-inline: auto;
+  transition: max-width 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#ap-host-root article.ap-adaptive-article {
+  font-size: calc(1rem * var(--ap-font-scale));
+  line-height: var(--ap-line-height);
+}
+
+#ap-host-root article.ap-adaptive-article p,
+#ap-host-root article.ap-adaptive-article li {
+  line-height: var(--ap-line-height);
+}
+
+/* Focus Mode: hides extraneous secondary blocks (aside, promotional cards, clutter) */
+html.ap-mode-focus #ap-host-root .ap-secondary-block {
+  display: none !important;
+}
+
+html.ap-mode-focus #ap-host-root .ap-lesson-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html.ap-mode-focus #ap-host-root .ap-lesson-grid > main {
+  grid-column: 1 / -1 !important;
+}
+
+/* Deep Study Mode: expands multi-column technical panels */
+html.ap-mode-deep #ap-host-root .ap-advanced-only {
+  display: block;
+}
+
+/* Surface helpers bound to adaptive CSS custom properties */
+.ap-surface {
+  background-color: var(--ap-bg-surface);
+  border-color: var(--ap-border);
+  color: var(--ap-text-primary);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ap-surface-muted {
+  background-color: var(--ap-bg-muted);
+  border-color: var(--ap-border);
+  color: var(--ap-text-primary);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ap-text-muted {
+  color: var(--ap-text-secondary);
+}
+
+.ap-accent-btn {
+  background-color: var(--ap-accent);
+  color: #ffffff;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ap-accent-btn:hover {
+  background-color: var(--ap-accent-hover);
+}
+
+.ap-accent-btn:active {
+  transform: scale(0.98);
+}
+
+html.ap-mode-calm-dark .ap-accent-btn,
+html.ap-theme-midnight .ap-accent-btn {
+  color: #09090b;
+}
+
+/* Compositor-only smooth animations (transform & opacity only) */
+@keyframes apFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ap-anim-enter {
+  animation: apFadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ap-hover-lift {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ap-hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes apGazeDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.ap-gaze-line {
+  stroke-dasharray: 6 8;
+  animation: apGazeDash 1.4s linear infinite;
+}
+
+/* Subtle Explainable Adaptation Container Glow & Response Pulse */
+.ap-adapted-container {
+  position: relative;
+}
+
+.ap-adapted-container::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--ap-accent) 34%, transparent);
+  box-shadow: 0 0 26px -6px color-mix(in srgb, var(--ap-accent) 28%, transparent);
+  opacity: 0.48;
+  transform: scale(1);
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes apAdaptHaloPulse {
+  0% {
+    opacity: 0.18;
+    transform: scale(0.996);
+  }
+  45% {
+    opacity: 0.92;
+    transform: scale(1.003);
+  }
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+}
+
+.ap-adapted-pulse::after {
+  animation: apAdaptHaloPulse 1.35s cubic-bezier(0.16, 1, 0.3, 1) 2 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
